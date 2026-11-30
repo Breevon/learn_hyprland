@@ -1,0 +1,3 @@
+#!/bin/bash
+
+awww img $1

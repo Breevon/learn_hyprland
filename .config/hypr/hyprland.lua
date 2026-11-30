@@ -1,53 +1,17 @@
--- Refer to the wiki for more information.
--- Refer to the wiki for more information.
 -- https://wiki.hypr.land/configuring/
 
--- Please note not all available settings / options are set here.
--- For a full list, see the wiki
+require("monitors")
+require("autostart")
+require("programs")
 
--- You can (and should!!) split this configuration into multiple files
--- Create your files separately and then require them like this:
--- require("myColors")
-
-------------------
----- MONITORS ----
-------------------
-
--- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "1.25",
-})
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
-
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu        = ".config/rofi/launchers/type-2/launcher.sh || pkill rofi"
-
-
--------------------
----- AUTOSTART ----
--------------------
-
--- See https://wiki.hypr.land/configuring/core/autostart/
-
--- Autostart necessary processes (like notifications daemons, status bars, etc.)
--- Or execute your favorite apps at launch like this:
---
-hl.on("hyprland.start", function () 
---   hl.exec_cmd(terminal)
---   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
-	hl.exec_cmd("awww-daemon")
-	hl.exec_cmd("waybar")
-	hl.exec_cmd("swaync")
-end)
 
 
 -------------------------------
@@ -86,8 +50,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        gaps_in  = 8,
+        gaps_out = 18,
 
         border_size = 1,
 
@@ -106,8 +70,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        rounding       = 14,
+        rounding_power = 3,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -115,14 +79,14 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 10,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0xee121212,
         },
 
         blur = {
             enabled   = true,
-            size      = 3,
+            size      = 7,
             passes    = 1,
             vibrancy  = 0.1696,
         },
