@@ -1,186 +1,164 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ==============================================================================
-# Hyprland Dotfiles Installer
-# Installs packages, Oh My Zsh + Powerlevel10k, backs up existing configs,
-# and deploys dotfiles from this repository to $HOME.
-# ==============================================================================
-
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOTFILES_DIR="${1:-$SCRIPT_DIR/learn_hyprland}"
 BACKUP_DIR="$HOME/.dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
+USE_SYMLINKS=false
+SKIP_DEPS=false
 
-# Colors
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
+for arg in "$@"; do
+  case "$arg" in
+    --link|--symlink)
+      USE_SYMLINKS=true
+      ;;
+    --no-deps|--skip-deps)
+      SKIP_DEPS=true
+      ;;
+    --help|-h)
+      echo "Usage: $0 [path/to/learn_hyprland] [--link] [--no-deps]"
+      echo "  --link     Symlink files instead of copying them"
+      echo "  --no-deps  Skip installing system packages/dependencies"
+      exit 0
+      ;;
+  esac
+done
 
-info()    { echo -e "${BLUE}[INFO]${NC} $1"; }
-success() { echo -e "${GREEN}[OK]${NC} $1"; }
-warn()    { echo -e "${YELLOW}[WARN]${NC} $1"; }
-error()   { echo -e "${RED}[ERR]${NC} $1"; exit 1; }
+install_nerd_font_fallback() {
+  local font_dir="$HOME/.local/share/fonts/JetBrainsMonoNerd"
+  if fc-list 2>/dev/null | grep -qi "JetBrainsMono Nerd Font"; then
+    return
+  fi
 
-# 1. Pre-flight checks
-if [[ $EUID -eq 0 ]]; then
-    error "Do not run this script as root. Run as your regular user (sudo will be prompted when needed)."
-fi
+  echo "Installing JetBrainsMono Nerd Font to $font_dir..."
+  mkdir -p "$font_dir"
+  local tmp_zip
+  tmp_zip="$(mktemp /tmp/JetBrainsMono.XXXXXX.zip)"
+  curl -fLo "$tmp_zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
+  unzip -qo "$tmp_zip" -d "$font_dir"
+  rm -f "$tmp_zip"
+  fc-cache -fv >/dev/null 2>&1 || true
+}
 
-# 2. Package installation (Arch Linux / pacman + AUR helper)
-install_packages() {
-    if ! command -v pacman &>/dev/null; then
-        warn "pacman not found. Skipping automatic package installation."
-        warn "Please manually install: hyprland kitty rofi-wayland waybar swaync thunar zsh"
-        warn "  pipewire wireplumber brightnessctl playerctl pavucontrol nm-connection-editor"
-        warn "  blueman nwg-look papirus-icon-theme ttf-jetbrains-mono-nerd awww"
-        return
-    fi
+install_dependencies() {
+  if [[ "$SKIP_DEPS" == true ]]; then
+    echo "Skipping package installation (--no-deps)."
+    return
+  fi
 
-    info "Installing official repository packages via pacman..."
-    local PACMAN_PKGS=(
-        hyprland
-        kitty
-        rofi-wayland
-        waybar
-        swaync
-        thunar
-        zsh
-        git
-        curl
-        wireplumber
-        brightnessctl
-        playerctl
-        pavucontrol
-        network-manager-applet
-        blueman
-        nwg-look
-        papirus-icon-theme
-        ttf-jetbrains-mono-nerd
-        alsa-utils
-        libnotify
+  echo "Installing dependencies..."
+
+  if command -v pacman >/dev/null 2>&1; then
+    local arch_pkgs=(
+      hyprland
+      awww
+      kitty
+      rofi
+      swaync
+      waybar
+      thunar
+      ttf-jetbrains-mono-nerd
+      zsh
+      curl
+      git
+      unzip
     )
 
-    sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
-    success "Official packages installed."
-
-    # Check for AUR helper for awww (wallpaper daemon)
-    local AUR_HELPER=""
-    if command -v yay &>/dev/null; then
-        AUR_HELPER="yay"
-    elif command -v paru &>/dev/null; then
-        AUR_HELPER="paru"
+    local aur_helper=""
+    if command -v paru >/dev/null 2>&1; then
+      aur_helper="paru"
+    elif command -v yay >/dev/null 2>&1; then
+      aur_helper="yay"
     fi
 
-    if [[ -n "$AUR_HELPER" ]]; then
-        info "Installing AUR packages (awww) via $AUR_HELPER..."
-        "$AUR_HELPER" -S --needed --noconfirm awww || warn "Failed to install awww via $AUR_HELPER. Install it manually if needed."
-    else
-        warn "No AUR helper (yay/paru) found. Please install 'awww' manually from the AUR for wallpaper support."
+    sudo pacman -Syu --needed "${arch_pkgs[@]}"
+    if [[ -n "$aur_helper" ]]; then
+      "$aur_helper" -S --needed --noconfirm swww 2>/dev/null || true
     fi
+  elif command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y hyprland kitty rofi swaync waybar thunar zsh curl git unzip fontconfig
+    install_nerd_font_fallback
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y hyprland kitty rofi swaync waybar thunar zsh curl git unzip fontconfig
+    install_nerd_font_fallback
+  else
+    echo "Warning: Could not detect a supported package manager (pacman/apt/dnf). Please install dependencies manually." >&2
+  fi
 }
 
-# 3. Install Oh My Zsh and Powerlevel10k
-setup_zsh() {
-    if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-        info "Installing Oh My Zsh..."
-        RUNZSH=no CHSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-        success "Oh My Zsh installed."
-    else
-        info "Oh My Zsh already installed."
-    fi
+if [[ ! -d "$DOTFILES_DIR" ]]; then
+  echo "Error: Dotfiles directory not found at '$DOTFILES_DIR'." >&2
+  echo "Extract learn_hyprland.zip first or pass the path to learn_hyprland." >&2
+  exit 1
+fi
 
-    local P10K_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
-    if [[ ! -d "$P10K_DIR" ]]; then
-        info "Installing Powerlevel10k theme..."
-        git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$P10K_DIR"
-        success "Powerlevel10k installed."
-    else
-        info "Powerlevel10k already installed."
-    fi
+install_dependencies
 
-    if [[ "$SHELL" != */zsh ]] && command -v zsh &>/dev/null; then
-        info "Changing default shell to zsh..."
-        chsh -s "$(which zsh)" || warn "Could not change shell automatically. Run: chsh -s $(which zsh)"
-    fi
-}
+echo "Installing dotfiles from: $DOTFILES_DIR"
+echo "Backups will be saved to: $BACKUP_DIR"
 
-# 4. Backup & deploy dotfiles
-backup_and_copy() {
-    local src="$1"
-    local dest="$2"
+mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.local/bin"
 
-    if [[ -e "$dest" || -L "$dest" ]]; then
-        mkdir -p "$BACKUP_DIR/$(dirname "${dest#$HOME/}")"
-        mv "$dest" "$BACKUP_DIR/${dest#$HOME/}"
-        warn "Backed up existing $dest -> $BACKUP_DIR/${dest#$HOME/}"
-    fi
+backup_and_install() {
+  local src="$1"
+  local dest="$2"
 
-    mkdir -p "$(dirname "$dest")"
+  if [[ -e "$dest" || -L "$dest" ]]; then
+    local rel="${dest#"$HOME"/}"
+    mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+    mv "$dest" "$BACKUP_DIR/$rel"
+    echo "  Backed up: ~/$rel"
+  fi
+
+  mkdir -p "$(dirname "$dest")"
+  if [[ "$USE_SYMLINKS" == true ]]; then
+    ln -s "$src" "$dest"
+    echo "  Linked:    ~/${dest#"$HOME"/} -> $src"
+  else
     cp -r "$src" "$dest"
+    echo "  Copied:    ~/${dest#"$HOME"/}"
+  fi
 }
 
-deploy_dotfiles() {
-    info "Deploying configuration files..."
-
-    # .config directories
-    local CONFIG_DIRS=(hypr kitty rofi swaync waybar)
-    for dir in "${CONFIG_DIRS[@]}"; do
-        if [[ -d "$DOTFILES_DIR/.config/$dir" ]]; then
-            backup_and_copy "$DOTFILES_DIR/.config/$dir" "$HOME/.config/$dir"
-            success "Installed ~/.config/$dir"
-        else
-            warn "Missing $DOTFILES_DIR/.config/$dir — skipping."
-        fi
-    done
-
-    # ~/.local/bin scripts
-    if [[ -d "$DOTFILES_DIR/.local/bin" ]]; then
-        mkdir -p "$HOME/.local/bin"
-        for script in "$DOTFILES_DIR/.local/bin/"*; do
-            [[ -e "$script" ]] || continue
-            local name
-            name="$(basename "$script")"
-            backup_and_copy "$script" "$HOME/.local/bin/$name"
-            chmod +x "$HOME/.local/bin/$name"
-            success "Installed ~/.local/bin/$name"
-        done
-    fi
-
-    # .zshrc
-    if [[ -f "$DOTFILES_DIR/.zshrc" ]]; then
-        backup_and_copy "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
-        success "Installed ~/.zshrc"
-    fi
-
-    # Ensure all shell scripts in ~/.config are executable
-    info "Setting executable permissions on helper scripts..."
-    find "$HOME/.config/rofi" "$HOME/.config/waybar" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
-    success "Script permissions updated."
-}
-
-# ==============================================================================
-# Main Execution
-# ==============================================================================
-echo -e "${BLUE}=========================================${NC}"
-echo -e "${BLUE}   Hyprland Dotfiles Setup & Installer   ${NC}"
-echo -e "${BLUE}=========================================${NC}"
-
-read -rp "Install required packages (Arch/pacman)? [Y/n]: " INSTALL_PKGS
-if [[ "${INSTALL_PKGS:-Y}" =~ ^[Yy]$ ]]; then
-    install_packages
+# 1. Install .config directories (hypr, kitty, rofi, swaync, waybar)
+if [[ -d "$DOTFILES_DIR/.config" ]]; then
+  for item in "$DOTFILES_DIR/.config"/*; do
+    [[ -e "$item" ]] || continue
+    name="$(basename "$item")"
+    backup_and_install "$item" "$HOME/.config/$name"
+  done
 fi
 
-read -rp "Setup Oh My Zsh & Powerlevel10k? [Y/n]: " SETUP_ZSH
-if [[ "${SETUP_ZSH:-Y}" =~ ^[Yy]$ ]]; then
-    setup_zsh
+# 2. Install .local/bin scripts (e.g., walset)
+if [[ -d "$DOTFILES_DIR/.local/bin" ]]; then
+  for bin_file in "$DOTFILES_DIR/.local/bin"/*; do
+    [[ -e "$bin_file" ]] || continue
+    chmod +x "$bin_file"
+    name="$(basename "$bin_file")"
+    backup_and_install "$bin_file" "$HOME/.local/bin/$name"
+  done
 fi
 
-deploy_dotfiles
+# 3. Install top-level dotfiles (such as .zshrc), ignoring .git
+for dotfile in "$DOTFILES_DIR"/.*; do
+  name="$(basename "$dotfile")"
+  case "$name" in
+    .|..|.git|.gitignore|.gitmodules)
+      continue
+      ;;
+  esac
+  [[ -e "$dotfile" ]] || continue
+  backup_and_install "$dotfile" "$HOME/$name"
+done
 
-echo ""
-success "Installation complete!"
-if [[ -d "$BACKUP_DIR" ]]; then
-    info "Previous configs were backed up to: $BACKUP_DIR"
+# 4. Make executable helper scripts inside .config
+find "$HOME/.config/rofi" "$HOME/.config/waybar/scripts" -type f -name "*.sh" 2>/dev/null | while read -r sh_script; do
+  chmod +x "$sh_script"
+done
+
+if [[ -z "$(ls -A "$BACKUP_DIR")" ]]; then
+  rmdir "$BACKUP_DIR"
 fi
-info "Log out and select Hyprland from your display manager (or run 'Hyprland' in TTY) to start."
+
+echo "Done! You may want to reload your shell or restart Hyprland/Waybar/SwayNC."
