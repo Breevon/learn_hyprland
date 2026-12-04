@@ -18,14 +18,6 @@ rm -rf ~/.config/swaync
 rm -rf ~/.config/waybar
 rm -f ~/.zshrc
 
-# Stow Ignore
-cat > .stow-local-ignore <<'EOF'
-^\.git$
-^\.gitattributes$
-^install\.sh$
-^README\.md$
-EOF
-
 # Preview Stow changes
 stow --simulate .
 
