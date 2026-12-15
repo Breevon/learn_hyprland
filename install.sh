@@ -1,8 +1,35 @@
 #!/bin/bash
 set -euo pipefail
 
-# Install Packages
-sudo pacman -S --needed hyprland awww kitty rofi swaync waybar thunar ttf-jetbrains-mono-nerd zsh curl git unzip zip stow
+# Install Packages (Pacman)
+sudo pacman -S --needed \
+hyprland \
+awww \
+kitty \
+rofi \
+swaync \
+waybar \
+thunar \
+ttf-jetbrains-mono-nerd \
+zsh \
+curl \
+git \
+unzip \
+zip \
+stow \
+networkmanager
+
+# Install Packages (Paru)
+sudo pacman -S --needed base-devel git
+git clone https://aur.archlinux.org/paru.git
+cd paru
+makepkg -si
+
+paru -S --needed \
+nm-sidebar
+
+# Enable Services
+sudo systemctl enable --now NetworkManager
 
 # Install ohmyzsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
