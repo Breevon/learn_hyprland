@@ -41,7 +41,6 @@
     }
   },
   "widgets": [
-    "buttons-grid",
     "mpris",
     "title",
     "dnd",
@@ -67,31 +66,6 @@
     "volume": {
       "label": "󰕾",
         "show-per-app": true
-    },
-    "buttons-grid": {
-      "actions": [
-        {
-          "label": "",
-          "command": "amixer set Master toggle"
-        },
-        {
-          "label": "",
-          "command": "amixer set Capture toggle"
-        },
-        {
-          "label": "",
-          "command": "nm-sidebar"
-        },
-        {
-          "label": "󰂯",
-          "command": "blueman-manager"
-        },
-        {
-          "label": "󰏘",
-          "command": "nwg-look"
-        }
-        
-      ]
     }
   }
 }
