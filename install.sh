@@ -17,7 +17,10 @@ git \
 unzip \
 zip \
 stow \
-networkmanager
+networkmanager \
+brightnessctl \
+blueman \
+bluez
 
 # Install Packages (Paru)
 sudo pacman -S --needed base-devel git
@@ -30,6 +33,7 @@ nm-sidebar
 
 # Enable Services
 sudo systemctl enable --now NetworkManager
+sudo sysremctl enable --now bluetooth
 
 # Install ohmyzsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended

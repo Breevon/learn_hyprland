@@ -2,13 +2,14 @@
     "position": "top",
     "margin-top": 15,
     "modules-left": [
-        "clock",
-        "hyprland/workspaces"
-    ],
-    "modules-center": [
+        "hyprland/workspaces",
         "tray"
     ],
+    "modules-center": [
+        "clock"
+    ],
     "modules-right": [
+        "bluetooth",
         "network",
         "battery",
         "custom/notification"
@@ -30,10 +31,19 @@
         "spacing": 10,
         "tooltip": false
     },
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲", // an empty format will hide the module
+        "format-connected": "",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
     "network": {
         "interface": "wlp0s20f3",
         "format": "{ifname}",
-        "format-wifi": " {essid}",
+        "format-wifi": "",
         "format-ethernet": "{ifname} ",
         "format-disconnected": "", //An empty format will hide the module.
         "format-disconnected": "",
