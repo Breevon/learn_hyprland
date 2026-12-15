@@ -93,10 +93,6 @@ tooltip label{
     margin: 0 12px 0 12px;
 }
 
-#pulseaudio {
-    color: @yellow;
-}
-
 #network {
     color: @purple;
 }

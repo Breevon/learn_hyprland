@@ -9,7 +9,6 @@
         "tray"
     ],
     "modules-right": [
-        "pulseaudio",
         "network",
         "battery",
         "custom/notification"
@@ -30,26 +29,6 @@
         "icon-size": 21,
         "spacing": 10,
         "tooltip": false
-    },
-    "pulseaudio": {
-        "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon}",
-        "format-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "󰂑",
-            "headset": "󰂑",
-            "phone": "",
-            "phone-muted": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                ""
-            ]
-        },
-        "scroll-step": 1,
-        "on-click": "pavucontrol"
     },
     "network": {
         "interface": "wlp0s20f3",
