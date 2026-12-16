@@ -33,7 +33,7 @@ nm-sidebar
 
 # Enable Services
 sudo systemctl enable --now NetworkManager
-sudo sysremctl enable --now bluetooth
+sudo systemctl enable --now bluetooth
 
 # Install ohmyzsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
