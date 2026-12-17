@@ -1,5 +1,6 @@
 import Quickshell // for PanelWindow
 import QtQuick // for Text
+import Quickshell.Io
 
 PanelWindow {
   anchors {
@@ -11,9 +12,17 @@ PanelWindow {
   implicitHeight: 30
 
   Text {
-    // center the bar in its parent component (the window)
+
+    id: clock
     anchors.centerIn: parent
 
-    text: "hello world"
+    Process {
+      command: ["date"]
+      running:true
+
+      stdout:StdioCollector{
+        onStreamFinished: clock.text = this.text
+      }
+    }
   }
 }

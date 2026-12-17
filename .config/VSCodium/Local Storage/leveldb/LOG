@@ -1,3 +1,3 @@
-2026/12/17-12:23:12.045 c24 Reusing MANIFEST /home/safal/.config/VSCodium/Local Storage/leveldb/MANIFEST-000001
-2026/12/17-12:23:12.049 c24 Recovering log #3
-2026/12/17-12:23:12.049 c24 Reusing old log /home/safal/.config/VSCodium/Local Storage/leveldb/000003.log 
+2026/12/17-12:33:55.619 3ef2 Reusing MANIFEST /home/user/.config/VSCodium/Local Storage/leveldb/MANIFEST-000001
+2026/12/17-12:33:55.622 3ef2 Recovering log #3
+2026/12/17-12:33:55.622 3ef2 Reusing old log /home/user/.config/VSCodium/Local Storage/leveldb/000003.log 

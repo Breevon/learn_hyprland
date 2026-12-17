@@ -1,7 +1,7 @@
 {
     "telemetry.sqmId": "",
     "telemetry.machineId": "321c64c0d0305583af831d1f91b645e5ee0388151315369830cd6fbad4f3a1bf",
-    "telemetry.devDeviceId": "12cea188-77e5-471f-9141-30bb218562ae",
+    "telemetry.devDeviceId": "b1eaf661-276a-445d-b1e0-05b06968f4be",
     "backupWorkspaces": {
         "workspaces": [],
         "folders": [],
@@ -69,13 +69,13 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/safal/.config/VSCodium/Backups/1797506196396",
+            "backupPath": "/home/user/.config/VSCodium/Backups/1797506196396",
             "uiState": {
                 "mode": 0,
                 "x": 0,
                 "y": 0,
-                "width": 1920,
-                "height": 1200,
+                "width": 750,
+                "height": 878,
                 "zoomLevel": 1
             }
         },
@@ -152,224 +152,12 @@
                                     "id": "openRecentFolder",
                                     "uri": {
                                         "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293",
-                                        "path": "/home/safal/Documents/GitHub/html-css-projekt-Mod.293",
+                                        "external": "file:///home/user/learn_hyprland",
+                                        "path": "/home/user/learn_hyprland",
                                         "scheme": "file"
                                     },
                                     "enabled": true,
-                                    "label": "~/Documents/GitHub/html-css-projekt-Mod.293"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/proxmox-employee-portal",
-                                        "path": "/home/safal/proxmox-employee-portal",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/proxmox-employee-portal"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Desktop/proxmox-portal1",
-                                        "path": "/home/safal/Desktop/proxmox-portal1",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Desktop/proxmox-portal1"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/proxmox-portal",
-                                        "path": "/home/safal/Downloads/proxmox-portal",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/proxmox-portal"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/Projekt",
-                                        "path": "/home/safal/Downloads/Projekt",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/Projekt"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/Projkt",
-                                        "path": "/home/safal/Downloads/Projkt",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/Projkt"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/proxmox-customer-portal",
-                                        "path": "/home/safal/Documents/proxmox-customer-portal",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/proxmox-customer-portal"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/learn_hyprland/.config",
-                                        "path": "/home/safal/Documents/GitHub/learn_hyprland/.config",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/GitHub/learn_hyprland/.config"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/learn_hyprland",
-                                        "path": "/home/safal/Documents/GitHub/learn_hyprland",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/GitHub/learn_hyprland"
-                                },
-                                {
-                                    "id": "openRecentFolder",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/.config/hypr",
-                                        "path": "/home/safal/.config/hypr",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/.config/hypr"
-                                },
-                                {
-                                    "id": "vscode.menubar.separator"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293/unticked.svg",
-                                        "path": "/home/safal/Documents/GitHub/html-css-projekt-Mod.293/unticked.svg",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/GitHub/html-css-projekt-Mod.293/unticked.svg"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293/ticked.svg",
-                                        "path": "/home/safal/Documents/GitHub/html-css-projekt-Mod.293/ticked.svg",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/GitHub/html-css-projekt-Mod.293/ticked.svg"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/right.svg",
-                                        "path": "/home/safal/Downloads/right.svg",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/right.svg"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293/down.svg",
-                                        "path": "/home/safal/Documents/GitHub/html-css-projekt-Mod.293/down.svg",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Documents/GitHub/html-css-projekt-Mod.293/down.svg"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Fragen%20bei%20testen.txt",
-                                        "path": "/home/safal/Fragen bei testen.txt",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Fragen bei testen.txt"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/.xinitrc",
-                                        "path": "/home/safal/.xinitrc",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/.xinitrc"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/.ssh/config",
-                                        "path": "/home/safal/.ssh/config",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/.ssh/config"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Nextcloud/User/Safal/HomePc/g%20P%20Y%20OS%20Debian%20GNU%20Linux.txt",
-                                        "path": "/home/safal/Nextcloud/User/Safal/HomePc/g P Y OS Debian GNU Linux.txt",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Nextcloud/User/Safal/HomePc/g P Y OS Debian GNU Linux.txt"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/hallo",
-                                        "path": "/home/safal/Downloads/hallo",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/hallo"
-                                },
-                                {
-                                    "id": "openRecentFile",
-                                    "uri": {
-                                        "$mid": 1,
-                                        "external": "file:///home/safal/Downloads/encrypted",
-                                        "path": "/home/safal/Downloads/encrypted",
-                                        "scheme": "file"
-                                    },
-                                    "enabled": true,
-                                    "label": "~/Downloads/encrypted"
+                                    "label": "~/learn_hyprland"
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
@@ -408,13 +196,11 @@
                     },
                     {
                         "id": "workbench.action.files.save",
-                        "label": "&&Save",
-                        "enabled": false
+                        "label": "&&Save"
                     },
                     {
                         "id": "workbench.action.files.saveAs",
-                        "label": "Save &&As...",
-                        "enabled": false
+                        "label": "Save &&As..."
                     },
                     {
                         "id": "saveAll",
@@ -512,8 +298,7 @@
                     },
                     {
                         "id": "workbench.action.closeActiveEditor",
-                        "label": "&&Close Editor",
-                        "enabled": false
+                        "label": "&&Close Editor"
                     },
                     {
                         "id": "workbench.action.closeWindow",
@@ -558,13 +343,11 @@
                     },
                     {
                         "id": "actions.find",
-                        "label": "&&Find",
-                        "enabled": false
+                        "label": "&&Find"
                     },
                     {
                         "id": "editor.action.startFindReplaceAction",
-                        "label": "&&Replace",
-                        "enabled": false
+                        "label": "&&Replace"
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -942,6 +725,13 @@
                                     "id": "vscode.menubar.separator"
                                 },
                                 {
+                                    "id": "workbench.action.splitEditorInGroup",
+                                    "label": "Split in &&Group"
+                                },
+                                {
+                                    "id": "vscode.menubar.separator"
+                                },
+                                {
                                     "id": "workbench.action.moveEditorToNewWindow",
                                     "label": "&&Move Editor into New Window"
                                 },
@@ -1048,8 +838,7 @@
                     },
                     {
                         "id": "editor.action.toggleWordWrap",
-                        "label": "&&Word Wrap",
-                        "enabled": false
+                        "label": "&&Word Wrap"
                     }
                 ]
             },
@@ -1067,8 +856,7 @@
                     },
                     {
                         "id": "workbench.action.navigateToLastEditLocation",
-                        "label": "&&Last Edit Location",
-                        "enabled": false
+                        "label": "&&Last Edit Location"
                     },
                     {
                         "id": "vscode.menubar.separator"

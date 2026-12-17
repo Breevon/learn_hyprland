@@ -29,7 +29,8 @@ cd paru
 makepkg -si
 
 paru -S --needed \
-nm-sidebar
+nm-sidebar \
+vscodium-bin
 
 # Enable Services
 sudo systemctl enable --now NetworkManager
@@ -47,6 +48,7 @@ rm -rf ~/.config/kitty
 rm -rf ~/.config/rofi
 rm -rf ~/.config/swaync
 rm -rf ~/.config/waybar
+rm -rf ~/.config/VSCodium
 rm -f ~/.zshrc
 
 # Preview Stow changes
