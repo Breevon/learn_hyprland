@@ -1,0 +1,6 @@
+{
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.productIconTheme": "material-product-icons",
+    "workbench.statusBar.visible": false,
+    "workbench.editor.enablePreview": false
+}
