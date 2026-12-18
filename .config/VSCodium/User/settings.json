@@ -1,6 +1,5 @@
 {
     "workbench.iconTheme": "material-icon-theme",
-    "workbench.productIconTheme": "material-product-icons",
     "workbench.editor.enablePreview": false,
     "window.commandCenter": false,
     "workbench.layoutControl.enabled": false,
@@ -18,5 +17,16 @@
     "window.customTitleBarVisibility": "windowed",
     "window.titleBarStyle": "native",
     "window.menuBarVisibility": "toggle",
-    "workbench.startupEditor": "none"
+    "workbench.startupEditor": "none",
+    "security.workspace.trust.untrustedFiles": "open",
+    "workbench.productIconTheme": "material-product-icons",
+    "workbench.editorAssociations": {
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+        "*.qrc": "qt-core.qrcEditor"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "qt-qml.doNotAskForQmllsDownload": true,
+    "workbench.welcomePage.walkthroughs.openOnInstall": false,
+    "qt-core.showWelcomePageOnActivation": false,
+    "workbench.activityBar.location": "hidden"
 }

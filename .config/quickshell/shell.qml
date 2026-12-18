@@ -1,6 +1,5 @@
 import Quickshell // for PanelWindow
 import QtQuick // for Text
-import Quickshell.Io
 
 PanelWindow {
   anchors {
@@ -9,20 +8,6 @@ PanelWindow {
     right: true
   }
 
-  implicitHeight: 30
-
-  Text {
-
-    id: clock
-    anchors.centerIn: parent
-
-    Process {
-      command: ["date"]
-      running:true
-
-      stdout:StdioCollector{
-        onStreamFinished: clock.text = this.text
-      }
-    }
-  }
+  implicitHeight: 40
+  color: "transparent"
 }

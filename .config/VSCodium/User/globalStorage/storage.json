@@ -4,20 +4,25 @@
     "telemetry.devDeviceId": "b1eaf661-276a-445d-b1e0-05b06968f4be",
     "backupWorkspaces": {
         "workspaces": [],
-        "folders": [],
+        "folders": [
+            {
+                "folderUri": "file:///home/user/learn_hyprland"
+            }
+        ],
         "emptyWindows": [
             {
-                "backupFolder": "1797506196396"
+                "backupFolder": "1797582756101"
             }
         ]
     },
     "windowControlHeight": 36,
     "profileAssociations": {
         "workspaces": {
-            "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293": "__default__profile__"
+            "file:///home/safal/Documents/GitHub/html-css-projekt-Mod.293": "__default__profile__",
+            "file:///home/user/learn_hyprland": "__default__profile__"
         },
         "emptyWindows": {
-            "1797506196396": "__default__profile__"
+            "1797582756101": "__default__profile__"
         }
     },
     "theme": "vs-dark",
@@ -58,7 +63,7 @@
             "sideBarSide": "left",
             "editorPartMinWidth": 220,
             "titleBarHeight": 0,
-            "activityBarWidth": 48,
+            "activityBarWidth": 0,
             "sideBarWidth": 0,
             "auxiliaryBarWidth": 0,
             "statusBarHeight": 0,
@@ -69,13 +74,14 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/user/.config/VSCodium/Backups/1797506196396",
+            "folder": "file:///home/user/learn_hyprland",
+            "backupPath": "/home/user/.config/VSCodium/Backups/a0829cbada2563a7356f71981e924519",
             "uiState": {
                 "mode": 0,
                 "x": 0,
                 "y": 0,
-                "width": 750,
-                "height": 878,
+                "width": 1536,
+                "height": 960,
                 "zoomLevel": 1
             }
         },
@@ -83,11 +89,15 @@
     },
     "windowSplashWorkspaceOverride": {
         "layoutInfo": {
-            "sideBarWidth": 206,
+            "sideBarWidth": 170,
             "auxiliaryBarWidth": 300,
             "workspaces": {
                 "fa6b3f529e37b6eaeb2b7f5958e3cfd7": {
                     "sideBarVisible": true,
+                    "auxiliaryBarVisible": false
+                },
+                "5b4b0c5efd85a669af55bcc6bfb2f044": {
+                    "sideBarVisible": false,
                     "auxiliaryBarVisible": false
                 }
             }
@@ -163,6 +173,20 @@
                                     "id": "vscode.menubar.separator"
                                 },
                                 {
+                                    "id": "openRecentFile",
+                                    "uri": {
+                                        "$mid": 1,
+                                        "external": "file:///home/user/learn_hyprland/.config/quickshell/Poller.qml",
+                                        "path": "/home/user/learn_hyprland/.config/quickshell/Poller.qml",
+                                        "scheme": "file"
+                                    },
+                                    "enabled": true,
+                                    "label": "~/learn_hyprland/.config/quickshell/Poller.qml"
+                                },
+                                {
+                                    "id": "vscode.menubar.separator"
+                                },
+                                {
                                     "id": "workbench.action.openRecent",
                                     "label": "&&More..."
                                 },
@@ -196,11 +220,13 @@
                     },
                     {
                         "id": "workbench.action.files.save",
-                        "label": "&&Save"
+                        "label": "&&Save",
+                        "enabled": false
                     },
                     {
                         "id": "workbench.action.files.saveAs",
-                        "label": "Save &&As..."
+                        "label": "Save &&As...",
+                        "enabled": false
                     },
                     {
                         "id": "saveAll",
@@ -298,7 +324,12 @@
                     },
                     {
                         "id": "workbench.action.closeActiveEditor",
-                        "label": "&&Close Editor"
+                        "label": "&&Close Editor",
+                        "enabled": false
+                    },
+                    {
+                        "id": "workbench.action.closeFolder",
+                        "label": "Close &&Folder"
                     },
                     {
                         "id": "workbench.action.closeWindow",
@@ -343,11 +374,13 @@
                     },
                     {
                         "id": "actions.find",
-                        "label": "&&Find"
+                        "label": "&&Find",
+                        "enabled": false
                     },
                     {
                         "id": "editor.action.startFindReplaceAction",
-                        "label": "&&Replace"
+                        "label": "&&Replace",
+                        "enabled": false
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -505,7 +538,8 @@
                                 },
                                 {
                                     "id": "workbench.action.togglePanel",
-                                    "label": "&&Panel"
+                                    "label": "&&Panel",
+                                    "checked": true
                                 },
                                 {
                                     "id": "vscode.menubar.separator"
@@ -521,8 +555,7 @@
                                         "items": [
                                             {
                                                 "id": "workbench.action.activityBarLocation.default",
-                                                "label": "&&Default",
-                                                "checked": true
+                                                "label": "&&Default"
                                             },
                                             {
                                                 "id": "workbench.action.activityBarLocation.top",
@@ -534,7 +567,8 @@
                                             },
                                             {
                                                 "id": "workbench.action.activityBarLocation.hide",
-                                                "label": "&&Hidden"
+                                                "label": "&&Hidden",
+                                                "checked": true
                                             }
                                         ]
                                     }
@@ -725,13 +759,6 @@
                                     "id": "vscode.menubar.separator"
                                 },
                                 {
-                                    "id": "workbench.action.splitEditorInGroup",
-                                    "label": "Split in &&Group"
-                                },
-                                {
-                                    "id": "vscode.menubar.separator"
-                                },
-                                {
                                     "id": "workbench.action.moveEditorToNewWindow",
                                     "label": "&&Move Editor into New Window"
                                 },
@@ -838,7 +865,8 @@
                     },
                     {
                         "id": "editor.action.toggleWordWrap",
-                        "label": "&&Word Wrap"
+                        "label": "&&Word Wrap",
+                        "enabled": false
                     }
                 ]
             },
@@ -846,8 +874,7 @@
                 "items": [
                     {
                         "id": "workbench.action.navigateBack",
-                        "label": "&&Back",
-                        "enabled": false
+                        "label": "&&Back"
                     },
                     {
                         "id": "workbench.action.navigateForward",
@@ -1176,13 +1203,11 @@
                     },
                     {
                         "id": "workbench.action.terminal.split",
-                        "label": "&&Split Terminal",
-                        "enabled": false
+                        "label": "&&Split Terminal"
                     },
                     {
                         "id": "workbench.action.terminal.newInNewWindow",
-                        "label": "New Terminal &&Window",
-                        "enabled": false
+                        "label": "New Terminal &&Window"
                     },
                     {
                         "id": "vscode.menubar.separator"
@@ -1378,6 +1403,11 @@
             "workbench.action.closeActiveEditor": {
                 "label": "Ctrl+W",
                 "userSettingsLabel": "ctrl+w"
+            },
+            "workbench.action.closeFolder": {
+                "label": "Ctrl+K F",
+                "isNative": false,
+                "userSettingsLabel": "ctrl+k f"
             },
             "workbench.action.closeWindow": {
                 "label": "Alt+F4",
